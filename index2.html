@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى منال ❤️</title>
+    <style>
+        body { background-color: #1a0b2e; color: white; font-family: sans-serif; text-align: center; margin: 0; }
+        #login-screen { padding-top: 100px; }
+        input { padding: 12px; border-radius: 10px; border: 1px solid #ff4d94; background: #2d1b4d; color: white; width: 200px; text-align: center; font-size: 18px; }
+        button { padding: 12px 25px; background: #ff4d94; color: white; border: none; border-radius: 25px; cursor: pointer; margin-top: 20px; font-weight: bold; font-size: 16px; }
+        
+        #main-content { display: none; padding: 20px; }
+        .timer-box { background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 20px; margin: 20px auto; max-width: 400px; border: 1px solid #ff4d94; box-shadow: 0 0 15px #ff4d94; }
+        .timer-grid { display: flex; justify-content: space-around; font-size: 16px; }
+        .timer-grid div span { display: block; font-size: 25px; color: #ff4d94; font-weight: bold; }
+
+        .photo-gallery { margin-top: 30px; }
+        .photo-gallery img { width: 90%; max-width: 350px; border-radius: 15px; border: 3px solid #fff; margin-bottom: 15px; box-shadow: 0 0 15px rgba(255, 77, 148, 0.5); }
+        
+        .card { background: #3d2661; padding: 15px; margin: 10px auto; width: 85%; border-radius: 15px; cursor: pointer; border-right: 5px solid #ff4d94; transition: 0.3s; }
+        .card:hover { background: #4e327a; }
+        .hidden-msg { display: none; padding: 15px; color: #ffb3d1; font-weight: bold; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h1 style="color: #ff4d94;">جاهزة يا منال؟ 🤫</h1>
+        <p>كل اللي فات هيعيش معانا طول العمر..</p>
+        <input type="password" id="pass" placeholder="Password">
+        <br>
+        <button onclick="openGift()">يلا بسرعة افتحي ❤️</button>
+    </div>
+
+    <div id="main-content">
+        <h1 style="font-size: 22px;">بداية عمري معاكي يا منال ❤️</h1>
+        
+        <div class="timer-box">
+            <p style="margin-top: 0;">عمر حبنا بالثواني:</p>
+            <div class="timer-grid">
+                <div><span id="d">0</span>يوم</div>
+                <div><span id="h">0</span>ساعة</div>
+                <div><span id="m">0</span>دقيقة</div>
+                <div><span id="s">0</span>ثانية</div>
+            </div>
+        </div>
+
+        <div class="photo-gallery">
+            <p>حياتي باختصار هنا 👇</p>
+            <img src="1.jpg" alt="صورة 1">
+            <img src="2.jpg" alt="صورة 2">
+            <img src="3.jpg" alt="صورة 3">
+        </div>
+
+        <div class="card" onclick="toggleMsg(1)">
+            كارت رقم ١
+            <div id="msg1" class="hidden-msg">كل سنه و انت طيبه يا اغلى من حياتي ❤️</div>
+        </div>
+
+        <div class="card" onclick="toggleMsg(2)">
+            كارت رقم ٢
+            <div id="msg2" class="hidden-msg">عقبال سنين كتير في صحه و سعاده و هنا يا رب ✨</div>
+        </div>
+
+        <div class="card" onclick="toggleMsg(3)">
+            كارت رقم ٣
+            <div id="msg3" class="hidden-msg">بحبك يا حبيبه قلبي ❤️❤️❤️</div>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            var p = document.getElementById("pass").value;
+            if(p.toLowerCase() === "love") {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                startCounter();
+            } else {
+                alert("الباسورد غلط يا منال! حاولي تاني 😉");
+            }
+        }
+
+        function startCounter() {
+            // تاريخ الارتباط: 5 يناير 2026
+            var startDate = new Date(2026, 0, 5, 0, 0, 0); 
+            
+            setInterval(function() {
+                var now = new Date();
+                var diff = now - startDate;
+
+                document.getElementById("d").innerText = Math.floor(diff / (1000*60*60*24));
+                document.getElementById("h").innerText = Math.floor((diff / (1000*60*60)) % 24);
+                document.getElementById("m").innerText = Math.floor((diff / 1000 / 60) % 60);
+                document.getElementById("s").innerText = Math.floor((diff / 1000) % 60);
+            }, 1000);
+        }
+
+        function toggleMsg(num) {
+            var m = document.getElementById("msg" + num);
+            if (m.style.display === "block") {
+                m.style.display = "none";
+            } else {
+                m.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
